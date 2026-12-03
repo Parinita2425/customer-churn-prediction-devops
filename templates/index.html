@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f4f9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Customer Churn Prediction</h1>
+    <p>Enter customer details to predict whether they may leave.</p>
+
+    <form action="/predict" method="POST">
+
+        <select name="gender">
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+        </select>
+
+        <select name="SeniorCitizen">
+            <option value="0">Not Senior Citizen</option>
+            <option value="1">Senior Citizen</option>
+        </select>
+
+        <select name="Partner">
+            <option value="Yes">Partner: Yes</option>
+            <option value="No">Partner: No</option>
+        </select>
+
+        <select name="Dependents">
+            <option value="Yes">Dependents: Yes</option>
+            <option value="No">Dependents: No</option>
+        </select>
+
+        <input type="number" name="tenure" placeholder="Tenure in months" min="0" max="100" required>
+
+        <select name="PhoneService">
+            <option value="Yes">Phone Service: Yes</option>
+            <option value="No">Phone Service: No</option>
+        </select>
+
+        <select name="MultipleLines">
+            <option value="Yes">Multiple Lines: Yes</option>
+            <option value="No">Multiple Lines: No</option>
+            <option value="No phone service">No Phone Service</option>
+        </select>
+
+        <select name="InternetService">
+            <option value="DSL">DSL</option>
+            <option value="Fiber optic">Fiber Optic</option>
+            <option value="No">No Internet</option>
+        </select>
+
+        <select name="OnlineSecurity">
+            <option value="Yes">Online Security: Yes</option>
+            <option value="No">Online Security: No</option>
+            <option value="No internet service">No Internet Service</option>
+        </select>
+
+        <select name="OnlineBackup">
+            <option value="Yes">Online Backup: Yes</option>
+            <option value="No">Online Backup: No</option>
+            <option value="No internet service">No Internet Service</option>
+        </select>
+
+        <select name="DeviceProtection">
+            <option value="Yes">Device Protection: Yes</option>
+            <option value="No">Device Protection: No</option>
+            <option value="No internet service">No Internet Service</option>
+        </select>
+
+        <select name="TechSupport">
+            <option value="Yes">Tech Support: Yes</option>
+            <option value="No">Tech Support: No</option>
+            <option value="No internet service">No Internet Service</option>
+        </select>
+
+        <select name="StreamingTV">
+            <option value="Yes">Streaming TV: Yes</option>
+            <option value="No">Streaming TV: No</option>
+            <option value="No internet service">No Internet Service</option>
+        </select>
+
+        <select name="StreamingMovies">
+            <option value="Yes">Streaming Movies: Yes</option>
+            <option value="No">Streaming Movies: No</option>
+            <option value="No internet service">No Internet Service</option>
+        </select>
+
+        <select name="Contract">
+            <option value="Month-to-month">Month-to-month</option>
+            <option value="One year">One year</option>
+            <option value="Two year">Two year</option>
+        </select>
+
+        <select name="PaperlessBilling">
+            <option value="Yes">Paperless Billing: Yes</option>
+            <option value="No">Paperless Billing: No</option>
+        </select>
+
+        <select name="PaymentMethod">
+            <option value="Electronic check">Electronic Check</option>
+            <option value="Mailed check">Mailed Check</option>
+            <option value="Bank transfer (automatic)">Bank Transfer</option>
+            <option value="Credit card (automatic)">Credit Card</option>
+        </select>
+
+        <input type="number" step="0.01" name="MonthlyCharges" placeholder="Monthly Charges" min="0" required>
+
+        <input type="number" step="0.01" name="TotalCharges" placeholder="Total Charges" min="0" required>
+
+        <br><br>
+
+        <button type="submit">Predict Churn</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <h2>{{ prediction }}</h2>
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
