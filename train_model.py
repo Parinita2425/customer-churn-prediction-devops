@@ -11,15 +11,15 @@ from sklearn.metrics import accuracy_score, classification_report
 # Load cleaned dataset
 data = pd.read_csv("dataset/cleaned_customer_churn.csv")
 
-# Separate input and target
+# Separate input and output
 X = data.drop("Churn", axis=1)
 y = data["Churn"].map({"No": 0, "Yes": 1})
 
 # Identify categorical and numerical columns
 categorical_columns = X.select_dtypes(include=["object", "str"]).columns
-numerical_columns = X.select_dtypes(include="number").columns
+numerical_columns = X.select_dtypes(include=["number"]).columns
 
-# Preprocess categorical data
+# Preprocessing
 preprocessor = ColumnTransformer(
     transformers=[
         ("categorical", OneHotEncoder(handle_unknown="ignore"), categorical_columns),
@@ -27,8 +27,8 @@ preprocessor = ColumnTransformer(
     ]
 )
 
-# Create complete ML pipeline
-model = Pipeline([
+# Create ML pipeline
+model = Pipeline(steps=[
     ("preprocessor", preprocessor),
     ("classifier", RandomForestClassifier(
         n_estimators=100,
@@ -38,18 +38,23 @@ model = Pipeline([
 
 # Split dataset
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42, stratify=y
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
 )
 
 # Train model
 model.fit(X_train, y_train)
 
-# Predict
+# Predictions
 predictions = model.predict(X_test)
 
-# Evaluate
+# Evaluate model
+accuracy = accuracy_score(y_test, predictions)
+
 print("Model Training Completed!")
-print("Accuracy:", accuracy_score(y_test, predictions) * 100, "%")
+print("Accuracy:", accuracy * 100, "%")
 
 print("\nClassification Report:")
 print(classification_report(y_test, predictions))
@@ -58,4 +63,4 @@ print(classification_report(y_test, predictions))
 with open("model/churn_model.pkl", "wb") as file:
     pickle.dump(model, file)
 
-print("\nComplete ML pipeline saved successfully!")
+print("\nComplete ML Pipeline Saved Successfully!")
